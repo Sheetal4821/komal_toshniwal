@@ -1,0 +1,8 @@
+Add your design photos and owner photo to this folder.
+
+Then update the image paths in js/main.js:
+  img: 'images/your-photo-name.jpg'
+
+Supported formats: JPG, PNG, WebP
+Recommended size: 800x600px or larger for gallery images
+Owner photo: ideally a portrait (taller than wide), min 600x800px
