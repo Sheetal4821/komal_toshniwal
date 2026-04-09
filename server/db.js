@@ -154,6 +154,71 @@ function applyCanonicalFaqs() {
   ).run(String(version));
 }
 
+/** Replace design rows when seed designSeedVersion is newer than DB. */
+function applyCanonicalDesigns() {
+  const version = Number(seedData.designSeedVersion) || 1;
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+  `);
+  const row = db.prepare(`SELECT value FROM meta WHERE key = 'design_seed_version'`).get();
+  const current = row ? parseInt(row.value, 10) : 0;
+  if (current >= version) return;
+
+  db.prepare('DELETE FROM designs').run();
+  const ins = db.prepare(
+    `INSERT INTO designs (name, cat, description, img, h, sort_order) VALUES (?, ?, ?, ?, ?, ?)`
+  );
+  const tx = db.transaction(() => {
+    seedData.designs.forEach((d, i) =>
+      ins.run(d.name, d.cat, d.description ?? '', d.img ?? '', d.h ?? 160, d.sort_order ?? i)
+    );
+  });
+  tx();
+  db.prepare(
+    `INSERT INTO meta (key, value) VALUES ('design_seed_version', ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`
+  ).run(String(version));
+}
+
+/** Replace blog rows when seed blogSeedVersion is newer than DB. */
+function applyCanonicalBlogs() {
+  const version = Number(seedData.blogSeedVersion) || 1;
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+  `);
+  const row = db.prepare(`SELECT value FROM meta WHERE key = 'blog_seed_version'`).get();
+  const current = row ? parseInt(row.value, 10) : 0;
+  if (current >= version) return;
+
+  db.prepare('DELETE FROM blog_posts').run();
+  const ins = db.prepare(
+    `INSERT INTO blog_posts (title, cat, excerpt, img, date_display, status) VALUES (?, ?, ?, ?, ?, ?)`
+  );
+  const tx = db.transaction(() => {
+    seedData.blogs.forEach((b) =>
+      ins.run(
+        b.title,
+        b.cat ?? '',
+        b.excerpt ?? '',
+        b.img ?? '',
+        b.date_display ?? '',
+        b.status ?? 'Draft'
+      )
+    );
+  });
+  tx();
+  db.prepare(
+    `INSERT INTO meta (key, value) VALUES ('blog_seed_version', ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`
+  ).run(String(version));
+}
+
 function ensureAdminUser() {
   const c = db.prepare('SELECT COUNT(*) AS c FROM admin_users').get().c;
   if (c > 0) return;
@@ -168,6 +233,8 @@ function ensureAdminUser() {
 
 initSchema();
 seedIfEmpty();
+applyCanonicalDesigns();
+applyCanonicalBlogs();
 applyCanonicalFaqs();
 ensureAdminUser();
 

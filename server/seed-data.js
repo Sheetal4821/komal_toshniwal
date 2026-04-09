@@ -2,16 +2,18 @@
  *  Bump faqSeedVersion when you change faqs so existing DBs pick up updates on next server start.
  */
 module.exports = {
+  designSeedVersion: 3,
+  blogSeedVersion: 2,
   faqSeedVersion: 4,
   designs: [
-    { name: 'Calacatta White', cat: 'kitchen', description: 'Kitchen Countertop', img: '', h: 180, sort_order: 0 },
-    { name: 'Nero Marquina', cat: 'bathroom', description: 'Bathroom Vanity', img: '', h: 130, sort_order: 1 },
-    { name: 'Statuario Venato', cat: 'flooring', description: 'Flooring', img: '', h: 160, sort_order: 2 },
-    { name: 'Bianco Carrara', cat: 'custom', description: 'Custom Installation', img: '', h: 140, sort_order: 3 },
-    { name: 'Grigio Seta', cat: 'kitchen', description: 'Kitchen Island', img: '', h: 200, sort_order: 4 },
-    { name: 'Onda Blue', cat: 'bathroom', description: 'Bathroom Wall', img: '', h: 120, sort_order: 5 },
-    { name: 'Pietra Grey', cat: 'flooring', description: 'Living Room Floor', img: '', h: 150, sort_order: 6 },
-    { name: 'Rosa Coral', cat: 'custom', description: 'Feature Wall', img: '', h: 170, sort_order: 7 },
+    { name: 'Alabama', cat: 'kitchen', description: 'Kitchen Render', img: 'images/imported-designs/alabama-calacatta-series-alabama.png', h: 170, sort_order: 0 },
+    { name: 'Perla Venata', cat: 'kitchen', description: 'Kitchen Render', img: 'images/imported-designs/perla-venata-calacatta-series-perla-venata.png', h: 170, sort_order: 1 },
+    { name: 'Crystal Ash', cat: 'bathroom', description: 'Bathroom Render', img: 'images/imported-designs/crystal-ash-onyx-series-crystal-ash.png', h: 170, sort_order: 2 },
+    { name: 'Luminous Gold', cat: 'bathroom', description: 'Bathroom Render', img: 'images/imported-designs/luminous-gold-onyx-series-luminous-gold.png', h: 170, sort_order: 3 },
+    { name: 'Nectar', cat: 'bathroom', description: 'Bathroom Render', img: 'images/imported-designs/nectar-onyx-series-nectar.png', h: 170, sort_order: 4 },
+    { name: 'Mauve', cat: 'custom', description: 'Custom Render', img: 'images/imported-designs/mauve-pastel-series-mauve.png', h: 170, sort_order: 5 },
+    { name: 'Glacier White', cat: 'kitchen', description: 'Kitchen Render', img: 'images/imported-designs/glacier-white-plain-series-glacier-white.png', h: 170, sort_order: 6 },
+    { name: 'Meraki', cat: 'custom', description: 'Custom Render', img: 'images/imported-designs/meraki-plain-series-meraki.png', h: 170, sort_order: 7 },
   ],
   blogs: [
     {
@@ -19,7 +21,7 @@ module.exports = {
       cat: 'Industry',
       excerpt:
         'With 25+ years in the industry, I share how composite stone is reshaping interiors — from UK origins to global adoption.',
-      img: '',
+      img: 'images/blog/blog-cover.jpg',
       date_display: 'Apr 2, 2026',
       status: 'Published',
     },
@@ -28,7 +30,7 @@ module.exports = {
       cat: 'Design Tips',
       excerpt:
         'Having designed hundreds of surfaces across continents, here is what truly matters when choosing between quartz and natural stone.',
-      img: '',
+      img: 'images/blog/blog-cover.jpg',
       date_display: 'Mar 18, 2026',
       status: 'Published',
     },
@@ -37,7 +39,7 @@ module.exports = {
       cat: 'Consultation',
       excerpt:
         'Whether you are an architect, developer, or homeowner — expert stone consultation can save time, cost, and costly mistakes.',
-      img: '',
+      img: 'images/blog/blog-cover.jpg',
       date_display: 'Mar 5, 2026',
       status: 'Draft',
     },
