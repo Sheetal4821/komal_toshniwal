@@ -165,7 +165,15 @@ function applyCanonicalDesigns() {
   `);
   const row = db.prepare(`SELECT value FROM meta WHERE key = 'design_seed_version'`).get();
   const current = row ? parseInt(row.value, 10) : 0;
-  if (current >= version) return;
+  const stats = db
+    .prepare(
+      `SELECT COUNT(*) AS total,
+              SUM(CASE WHEN COALESCE(TRIM(img), '') = '' THEN 1 ELSE 0 END) AS empty_img
+       FROM designs`
+    )
+    .get();
+  const allImagesMissing = Number(stats.total) > 0 && Number(stats.empty_img) === Number(stats.total);
+  if (current >= version && !allImagesMissing) return;
 
   db.prepare('DELETE FROM designs').run();
   const ins = db.prepare(
@@ -194,7 +202,17 @@ function applyCanonicalBlogs() {
   `);
   const row = db.prepare(`SELECT value FROM meta WHERE key = 'blog_seed_version'`).get();
   const current = row ? parseInt(row.value, 10) : 0;
-  if (current >= version) return;
+  const stats = db
+    .prepare(
+      `SELECT COUNT(*) AS total,
+              SUM(CASE WHEN COALESCE(TRIM(img), '') = '' THEN 1 ELSE 0 END) AS empty_img
+       FROM blog_posts
+       WHERE status = 'Published'`
+    )
+    .get();
+  const publishedImagesMissing =
+    Number(stats.total) > 0 && Number(stats.empty_img) === Number(stats.total);
+  if (current >= version && !publishedImagesMissing) return;
 
   db.prepare('DELETE FROM blog_posts').run();
   const ins = db.prepare(
